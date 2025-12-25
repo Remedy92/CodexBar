@@ -71,8 +71,8 @@ actor ClaudeCLISession {
         try self.ensureStarted(binary: binary)
         if let startedAt {
             let sinceStart = Date().timeIntervalSince(startedAt)
-            if sinceStart < 0.4 {
-                let delay = UInt64((0.4 - sinceStart) * 1_000_000_000)
+            if sinceStart < 3.0 {
+                let delay = UInt64((3.0 - sinceStart) * 1_000_000_000)
                 try await Task.sleep(nanoseconds: delay)
             }
         }
@@ -80,6 +80,10 @@ actor ClaudeCLISession {
 
         let trimmed = subcommand.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty {
+            // Wake up the CLI with an Enter before sending the slash command,
+            // as it might be stuck in a banner or prompt.
+            try self.send("\r")
+            try await Task.sleep(nanoseconds: 500_000_000)
             try self.send(trimmed)
             try self.send("\r")
         }

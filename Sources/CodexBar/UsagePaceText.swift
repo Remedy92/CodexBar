@@ -2,7 +2,7 @@ import CodexBarCore
 import Foundation
 
 enum UsagePaceText {
-    private static let minimumExpectedPercent: Double = 3
+    private static let minimumExpectedPercent: Double = 1
 
     static func weekly(provider: UsageProvider, window: RateWindow, now: Date = .init()) -> String? {
         guard provider == .codex || provider == .claude else { return nil }

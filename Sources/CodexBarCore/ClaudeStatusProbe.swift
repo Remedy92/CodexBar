@@ -642,7 +642,7 @@ public struct ClaudeStatusProbe: Sendable {
                 idleTimeout: 3.0,
                 stopOnSubstrings: stopOnSubstrings,
                 settleAfterStop: subcommand == "/usage" ? 2.0 : 0.25,
-                sendEnterEvery: nil)
+                sendEnterEvery: subcommand == "/usage" ? 1.5 : nil)
         } catch ClaudeCLISession.SessionError.processExited {
             await ClaudeCLISession.shared.reset()
             throw ClaudeStatusProbeError.timedOut
