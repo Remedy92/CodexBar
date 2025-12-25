@@ -6,7 +6,7 @@ import Testing
 @Suite
 struct UsagePaceTextTests {
     @Test
-    func weeklyPaceText_includesEtaWhenRunningOutBeforeReset() {
+    func paceText_includesEtaWhenRunningOutBeforeReset() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 50,
@@ -14,13 +14,13 @@ struct UsagePaceTextTests {
             resetsAt: now.addingTimeInterval(4 * 24 * 3600),
             resetDescription: nil)
 
-        let text = UsagePaceText.weekly(provider: .codex, window: window, now: now)
+        let text = UsagePaceText.text(window: window, now: now)
 
         #expect(text == "Pace: Ahead (+7%) · Runs out in 3d")
     }
 
     @Test
-    func weeklyPaceText_showsResetSafeWhenPaceIsSlow() {
+    func paceText_showsResetSafeWhenPaceIsSlow() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 10,
@@ -28,13 +28,13 @@ struct UsagePaceTextTests {
             resetsAt: now.addingTimeInterval(4 * 24 * 3600),
             resetDescription: nil)
 
-        let text = UsagePaceText.weekly(provider: .codex, window: window, now: now)
+        let text = UsagePaceText.text(window: window, now: now)
 
         #expect(text == "Pace: Behind (-33%) · Lasts to reset")
     }
 
     @Test
-    func weeklyPaceText_hidesWhenResetIsMissing() {
+    func paceText_hidesWhenResetIsMissing() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 10,
@@ -42,13 +42,13 @@ struct UsagePaceTextTests {
             resetsAt: nil,
             resetDescription: nil)
 
-        let text = UsagePaceText.weekly(provider: .codex, window: window, now: now)
+        let text = UsagePaceText.text(window: window, now: now)
 
         #expect(text == nil)
     }
 
     @Test
-    func weeklyPaceText_hidesWhenResetIsInPastOrTooFar() {
+    func paceText_hidesWhenResetIsInPastOrTooFar() {
         let now = Date(timeIntervalSince1970: 0)
         let pastWindow = RateWindow(
             usedPercent: 10,
@@ -61,12 +61,12 @@ struct UsagePaceTextTests {
             resetsAt: now.addingTimeInterval(9 * 24 * 3600),
             resetDescription: nil)
 
-        #expect(UsagePaceText.weekly(provider: .codex, window: pastWindow, now: now) == nil)
-        #expect(UsagePaceText.weekly(provider: .codex, window: farFutureWindow, now: now) == nil)
+        #expect(UsagePaceText.text(window: pastWindow, now: now) == nil)
+        #expect(UsagePaceText.text(window: farFutureWindow, now: now) == nil)
     }
 
     @Test
-    func weeklyPaceText_hidesWhenNoElapsedButUsageExists() {
+    func paceText_hidesWhenNoElapsedButUsageExists() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 5,
@@ -74,13 +74,13 @@ struct UsagePaceTextTests {
             resetsAt: now.addingTimeInterval(7 * 24 * 3600),
             resetDescription: nil)
 
-        let text = UsagePaceText.weekly(provider: .codex, window: window, now: now)
+        let text = UsagePaceText.text(window: window, now: now)
 
         #expect(text == nil)
     }
 
     @Test
-    func weeklyPaceText_hidesWhenTooEarlyInWindow() {
+    func paceText_hidesWhenTooEarlyInWindow() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 40,
@@ -88,13 +88,13 @@ struct UsagePaceTextTests {
             resetsAt: now.addingTimeInterval((7 * 24 * 3600) - (60 * 60)),
             resetDescription: nil)
 
-        let text = UsagePaceText.weekly(provider: .codex, window: window, now: now)
+        let text = UsagePaceText.text(window: window, now: now)
 
         #expect(text == nil)
     }
 
     @Test
-    func weeklyPaceText_hidesWhenUsageIsDepleted() {
+    func paceText_hidesWhenUsageIsDepleted() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 100,
@@ -102,7 +102,7 @@ struct UsagePaceTextTests {
             resetsAt: now.addingTimeInterval(2 * 24 * 3600),
             resetDescription: nil)
 
-        let text = UsagePaceText.weekly(provider: .codex, window: window, now: now)
+        let text = UsagePaceText.text(window: window, now: now)
 
         #expect(text == nil)
     }

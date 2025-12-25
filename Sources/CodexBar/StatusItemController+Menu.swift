@@ -721,6 +721,7 @@ extension StatusItemController {
             lastError: self.store.error(for: target),
             usageBarsShowUsed: self.settings.usageBarsShowUsed,
             tokenCostUsageEnabled: self.settings.isCCUsageCostUsageEffectivelyEnabled(for: target),
+            showUsagePace: self.settings.showUsagePace,
             now: Date())
         return UsageMenuCardView.Model.make(input)
     }

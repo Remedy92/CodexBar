@@ -52,6 +52,7 @@ struct MenuCardModelTests {
             lastError: nil,
             usageBarsShowUsed: false,
             tokenCostUsageEnabled: false,
+            showUsagePace: false,
             now: now))
 
         #expect(model.providerName == "Codex")
@@ -106,6 +107,7 @@ struct MenuCardModelTests {
             lastError: nil,
             usageBarsShowUsed: true,
             tokenCostUsageEnabled: false,
+            showUsagePace: false,
             now: now))
 
         #expect(model.metrics.first?.title == "Session")
@@ -150,6 +152,7 @@ struct MenuCardModelTests {
             lastError: nil,
             usageBarsShowUsed: false,
             tokenCostUsageEnabled: false,
+            showUsagePace: false,
             now: now))
 
         #expect(model.metrics.contains { $0.title == "Code review" && $0.percent == 73 })
@@ -186,6 +189,7 @@ struct MenuCardModelTests {
             lastError: nil,
             usageBarsShowUsed: false,
             tokenCostUsageEnabled: false,
+            showUsagePace: false,
             now: now))
 
         #expect(model.metrics.count == 1)
@@ -211,6 +215,7 @@ struct MenuCardModelTests {
             lastError: "Probe failed for Codex",
             usageBarsShowUsed: false,
             tokenCostUsageEnabled: false,
+            showUsagePace: false,
             now: Date()))
 
         #expect(model.subtitleStyle == .error)
@@ -252,6 +257,7 @@ struct MenuCardModelTests {
             lastError: nil,
             usageBarsShowUsed: false,
             tokenCostUsageEnabled: true,
+            showUsagePace: false,
             now: now))
 
         #expect(model.tokenUsage?.monthLine.contains("456") == true)
@@ -276,6 +282,7 @@ struct MenuCardModelTests {
             lastError: nil,
             usageBarsShowUsed: false,
             tokenCostUsageEnabled: false,
+            showUsagePace: false,
             now: Date()))
 
         #expect(model.planText == nil)

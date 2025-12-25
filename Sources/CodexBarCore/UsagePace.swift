@@ -18,7 +18,7 @@ public struct UsagePace: Sendable {
     public let etaSeconds: TimeInterval?
     public let willLastToReset: Bool
 
-    public static func weekly(
+    public static func calculate(
         window: RateWindow,
         now: Date = .init(),
         defaultWindowMinutes: Int = 10080) -> UsagePace?

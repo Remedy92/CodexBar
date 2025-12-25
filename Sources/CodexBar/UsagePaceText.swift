@@ -4,10 +4,9 @@ import Foundation
 enum UsagePaceText {
     private static let minimumExpectedPercent: Double = 1
 
-    static func weekly(provider: UsageProvider, window: RateWindow, now: Date = .init()) -> String? {
-        guard provider == .codex || provider == .claude else { return nil }
+    static func text(window: RateWindow, defaultMinutes: Int = 10080, now: Date = .init()) -> String? {
         guard window.remainingPercent > 0 else { return nil }
-        guard let pace = UsagePace.weekly(window: window, now: now, defaultWindowMinutes: 10080) else { return nil }
+        guard let pace = UsagePace.calculate(window: window, now: now, defaultWindowMinutes: defaultMinutes) else { return nil }
         guard pace.expectedUsedPercent >= Self.minimumExpectedPercent else { return nil }
 
         let label = Self.label(for: pace.stage)

@@ -35,6 +35,10 @@ struct GeneralPane: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .textCase(.uppercase)
+                    PreferenceToggleRow(
+                        title: "Show usage pace",
+                        subtitle: "Displays pace information (ahead/behind) alongside usage percentages.",
+                        binding: self.$settings.showUsagePace)
 
                     VStack(alignment: .leading, spacing: 5.4) {
                         Toggle(isOn: self.$settings.ccusageCostUsageEnabled) {

@@ -127,6 +127,11 @@ final class SettingsStore {
         }
     }
 
+    /// Optional: show detailed pace information for usage windows.
+    var showUsagePace: Bool {
+        didSet { self.userDefaults.set(self.showUsagePace, forKey: "showUsagePace") }
+    }
+
     var menuObservationToken: Int {
         _ = self.refreshFrequency
         _ = self.launchAtLogin
@@ -135,6 +140,7 @@ final class SettingsStore {
         _ = self.sessionQuotaNotificationsEnabled
         _ = self.usageBarsShowUsed
         _ = self.ccusageCostUsageEnabled
+        _ = self.showUsagePace
         _ = self.randomBlinkEnabled
         _ = self.openAIDashboardEnabled
         _ = self.claudeWebExtrasEnabled
@@ -174,6 +180,7 @@ final class SettingsStore {
         self.claudeWebExtrasEnabled = userDefaults.object(forKey: "claudeWebExtrasEnabled") as? Bool ?? false
         self.mergeIcons = userDefaults.object(forKey: "mergeIcons") as? Bool ?? true
         self.selectedMenuProviderRaw = userDefaults.string(forKey: "selectedMenuProvider")
+        self.showUsagePace = userDefaults.object(forKey: "showUsagePace") as? Bool ?? true
         self.providerDetectionCompleted = userDefaults.object(
             forKey: "providerDetectionCompleted") as? Bool ?? false
         self.toggleStore = ProviderToggleStore(userDefaults: userDefaults)

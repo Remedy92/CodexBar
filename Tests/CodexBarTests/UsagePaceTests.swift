@@ -5,7 +5,7 @@ import Testing
 @Suite
 struct UsagePaceTests {
     @Test
-    func weeklyPace_computesDeltaAndEta() {
+    func pace_computesDeltaAndEta() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 50,
@@ -13,7 +13,7 @@ struct UsagePaceTests {
             resetsAt: now.addingTimeInterval(4 * 24 * 3600),
             resetDescription: nil)
 
-        let pace = UsagePace.weekly(window: window, now: now)
+        let pace = UsagePace.calculate(window: window, now: now)
 
         #expect(pace != nil)
         guard let pace else { return }
@@ -26,7 +26,7 @@ struct UsagePaceTests {
     }
 
     @Test
-    func weeklyPace_marksLastsToResetWhenUsageIsLow() {
+    func pace_marksLastsToResetWhenUsageIsLow() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 5,
@@ -34,7 +34,7 @@ struct UsagePaceTests {
             resetsAt: now.addingTimeInterval(4 * 24 * 3600),
             resetDescription: nil)
 
-        let pace = UsagePace.weekly(window: window, now: now)
+        let pace = UsagePace.calculate(window: window, now: now)
 
         #expect(pace != nil)
         guard let pace else { return }
@@ -44,7 +44,7 @@ struct UsagePaceTests {
     }
 
     @Test
-    func weeklyPace_hidesWhenResetMissingOrOutsideWindow() {
+    func pace_hidesWhenResetMissingOrOutsideWindow() {
         let now = Date(timeIntervalSince1970: 0)
         let missing = RateWindow(
             usedPercent: 10,
@@ -57,12 +57,12 @@ struct UsagePaceTests {
             resetsAt: now.addingTimeInterval(9 * 24 * 3600),
             resetDescription: nil)
 
-        #expect(UsagePace.weekly(window: missing, now: now) == nil)
-        #expect(UsagePace.weekly(window: tooFar, now: now) == nil)
+        #expect(UsagePace.calculate(window: missing, now: now) == nil)
+        #expect(UsagePace.calculate(window: tooFar, now: now) == nil)
     }
 
     @Test
-    func weeklyPace_hidesWhenUsageExistsButNoElapsed() {
+    func pace_hidesWhenUsageExistsButNoElapsed() {
         let now = Date(timeIntervalSince1970: 0)
         let window = RateWindow(
             usedPercent: 12,
@@ -70,7 +70,7 @@ struct UsagePaceTests {
             resetsAt: now.addingTimeInterval(7 * 24 * 3600),
             resetDescription: nil)
 
-        let pace = UsagePace.weekly(window: window, now: now)
+        let pace = UsagePace.calculate(window: window, now: now)
 
         #expect(pace == nil)
     }

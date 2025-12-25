@@ -530,6 +530,7 @@ extension UsageMenuCardView.Model {
         let lastError: String?
         let usageBarsShowUsed: Bool
         let tokenCostUsageEnabled: Bool
+        let showUsagePace: Bool
         let now: Date
     }
 
@@ -635,7 +636,7 @@ extension UsageMenuCardView.Model {
             resetText: Self.resetText(for: snapshot.primary, prefersCountdown: true),
             detailText: nil))
         if let weekly = snapshot.secondary {
-            let paceText = UsagePaceText.weekly(provider: input.provider, window: weekly, now: input.now)
+            let paceText = input.showUsagePace ? UsagePaceText.text(window: weekly, defaultMinutes: 10080, now: input.now) : nil
             metrics.append(Metric(
                 id: "secondary",
                 title: input.metadata.weeklyLabel,

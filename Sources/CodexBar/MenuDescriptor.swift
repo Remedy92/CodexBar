@@ -55,33 +55,33 @@ struct MenuDescriptor {
 
         switch provider {
         case .codex?:
-            sections.append(Self.usageSection(for: .codex, store: store))
+            sections.append(Self.usageSection(for: .codex, store: store, showPace: settings.showUsagePace))
             sections.append(Self.accountSection(
                 claude: nil,
                 codex: store.snapshot(for: .codex),
                 account: account,
                 preferClaude: false))
         case .claude?:
-            sections.append(Self.usageSection(for: .claude, store: store))
+            sections.append(Self.usageSection(for: .claude, store: store, showPace: settings.showUsagePace))
             sections.append(Self.accountSection(
                 claude: store.snapshot(for: .claude),
                 codex: store.snapshot(for: .codex),
                 account: account,
                 preferClaude: true))
         case .gemini?:
-            sections.append(Self.usageSection(for: .gemini, store: store))
+            sections.append(Self.usageSection(for: .gemini, store: store, showPace: settings.showUsagePace))
             sections.append(Self.accountSection(
                 claude: nil,
                 codex: nil,
                 account: account,
                 preferClaude: false))
         case .antigravity?:
-            sections.append(Self.usageSection(for: .antigravity, store: store))
+            sections.append(Self.usageSection(for: .antigravity, store: store, showPace: settings.showUsagePace))
             sections.append(Self.accountSectionForSnapshot(store.snapshot(for: .antigravity)))
         case nil:
             var addedUsage = false
             for enabledProvider in store.enabledProviders() {
-                sections.append(Self.usageSection(for: enabledProvider, store: store))
+                sections.append(Self.usageSection(for: enabledProvider, store: store, showPace: settings.showUsagePace))
                 addedUsage = true
             }
             if addedUsage {
@@ -101,7 +101,7 @@ struct MenuDescriptor {
         return MenuDescriptor(sections: sections)
     }
 
-    private static func usageSection(for provider: UsageProvider, store: UsageStore) -> Section {
+    private static func usageSection(for provider: UsageProvider, store: UsageStore, showPace: Bool) -> Section {
         let meta = store.metadata(for: provider)
         var entries: [Entry] = []
         let headlineText: String = {
@@ -110,11 +110,12 @@ struct MenuDescriptor {
         }()
         entries.append(.text(headlineText, .headline))
 
-        if let snap = store.snapshot(for: provider) {
+            if let snap = store.snapshot(for: provider) {
             Self.appendRateWindow(entries: &entries, title: meta.sessionLabel, window: snap.primary)
+
             if let weekly = snap.secondary {
                 Self.appendRateWindow(entries: &entries, title: meta.weeklyLabel, window: weekly)
-                if let paceText = UsagePaceText.weekly(provider: provider, window: weekly) {
+                if showPace, let paceText = UsagePaceText.text(window: weekly, defaultMinutes: 10080) {
                     entries.append(.text(paceText, .secondary))
                 }
             } else if provider == .claude {
